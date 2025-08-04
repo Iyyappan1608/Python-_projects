@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Results</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Supplier Analysis Results</h2>
+        <p>{{ conclusion | safe }}</p>
+
+        {% if best_suppliers %}
+        <h3>Best Suppliers for Bike Model: {{ bike_model }}</h3>
+        <ul>
+            {% for material, supplier_data in best_suppliers.items() %}
+            <li>
+                <strong>{{ material }}</strong>: {{ supplier_data[1] }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</body>
+</html>

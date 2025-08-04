@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Data Metrics</title>
+    <style>
+      body {
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        background-color: #f8f9fa;
+        color: #333;
+      }
+
+      h1 {
+        color: #1a365d;
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2.2rem;
+      }
+
+      h2 {
+        color: #2c5282;
+        margin-top: 2rem;
+        font-size: 1.5rem;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+        background: white;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      th {
+        background-color: #2c5282;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+
+      tr:hover {
+        background-color: #edf2f7;
+      }
+
+      .plot-img {
+        max-width: 100%;
+        height: auto;
+        margin: 2rem 0;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+
+      .plot-img.enlarged {
+        transform: scale(1.1);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .download-link {
+        text-align: center;
+        margin: 2rem 0;
+      }
+
+      .download-link a,
+      .btn-primary {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: #2c5282;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+      }
+
+      .download-link a:hover,
+      .btn-primary:hover {
+        background-color: #1a365d;
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      section {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .timestamp {
+        text-align: center;
+        color: #666;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+      }
+
+      ul {
+        list-style-type: none;
+        padding-left: 0;
+      }
+
+      li {
+        margin-bottom: 0.5rem;
+        padding-left: 1.5rem;
+        position: relative;
+      }
+
+      li:before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #2c5282;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-button">Home</a></li>
+        <li><a href="index.html" class="nav-button active">About</a></li>
+        <li>
+          <a href="index.html" id="" class="nav-button active">Analysis</a>
+        </li>
+      </ul>
+    </nav> -->
+    <div class="container">
+      <h1>Financial Data Metrics</h1>
+
+      <section id="financial-metrics">
+        <h2>Average Financial Metrics</h2>
+        <p>Average COGS: {{ average_cogs | round(2) }}</p>
+        <p>
+          Average Operating Expenses: {{ average_operating_expenses | round(2)
+          }}
+        </p>
+        <p>Average Gross Profit: {{ average_gross_profit | round(2) }}</p>
+        <p>Average Net Profit: {{ average_net_profit | round(2) }}</p>
+      </section>
+
+      <section id="cost-breakdown">
+        <h2>Average Cost Breakdown</h2>
+        <p>Average Labor Cost (%): {{ avg_labor_cost | round(2) }}%</p>
+        <p>Average Material Cost (%): {{ avg_material_cost | round(2) }}%</p>
+        <p>Average Overhead Cost (%): {{ avg_overhead_cost | round(2) }}%</p>
+      </section>
+
+      <section id="high-cogs">
+        <h2>Months with High COGS</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Year-Month</th>
+              <th>COGS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for month in high_cogs_months %}
+            <tr class="fade-in">
+              <td>{{ month['YearMonth'] }}</td>
+              <td>{{ month['COGS (?)'] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section id="low-profit">
+        <h2>Months with Low Net Profit</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Year-Month</th>
+              <th>Net Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for month in low_profit_months %}
+            <tr class="fade-in">
+              <td>{{ month['YearMonth'] }}</td>
+              <td>{{ month['Net Profit'] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section id="revenue-forecast">
+        <h2>Revenue Forecasting</h2>
+        <img
+          class="plot-img"
+          src="data:image/png;base64,{{ plot_url1 }}"
+          alt="Forecast Plot"
+        />
+        <div class="forecast-explanation">
+          <h3>Graph Explanation:</h3>
+          <ul>
+            <li>
+              <strong>Historical Revenue:</strong> Blue line showing historical
+              total revenue over time.
+            </li>
+            <li>
+              <strong>Forecasted Revenue:</strong> Red dashed line showing
+              predicted revenue for next 12 months.
+            </li>
+            <li>
+              <strong>Trends:</strong> Model captures upward or downward trends
+              in historical data.
+            </li>
+            <li>
+              <strong>Seasonality:</strong> Forecast adjusts based on expected
+              seasonal fluctuations.
+            </li>
+            <li>
+              <strong>Usefulness:</strong> Assists in inventory management by
+              predicting future sales.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sensitivity-analysis">
+        <h2>Sensitivity Analysis Results</h2>
+        <div class="table-responsive">{{ table_html|safe }}</div>
+      </section>
+
+      <div class="download-link">
+        <a href="/download">Download Financial Data</a>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const tables = document.querySelectorAll("table");
+        const fadeElements = document.querySelectorAll(".fade-in");
+
+        function isInViewport(element) {
+          const rect = element.getBoundingClientRect();
+          return (
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <=
+              (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.right <=
+              (window.innerWidth || document.documentElement.clientWidth)
+          );
+        }
+
+        function handleScroll() {
+          fadeElements.forEach((element) => {
+            if (
+              isInViewport(element) &&
+              !element.classList.contains("visible")
+            ) {
+              element.classList.add("visible");
+            }
+          });
+        }
+
+        function sortTable(table, columnIndex) {
+          const rows = Array.from(table.querySelectorAll("tbody tr"));
+          const header = table.querySelector(
+            `th:nth-child(${columnIndex + 1})`
+          );
+          const isAscending = header.classList.contains("asc");
+
+          rows.sort((a, b) => {
+            const aValue = a.cells[columnIndex].textContent.trim();
+            const bValue = b.cells[columnIndex].textContent.trim();
+
+            if (!isNaN(parseFloat(aValue)) && !isNaN(parseFloat(bValue))) {
+              return isAscending
+                ? parseFloat(bValue) - parseFloat(aValue)
+                : parseFloat(aValue) - parseFloat(bValue);
+            }
+            return isAscending
+              ? bValue.localeCompare(aValue)
+              : aValue.localeCompare(bValue);
+          });
+
+          table
+            .querySelectorAll("th")
+            .forEach((th) => th.classList.remove("asc", "desc"));
+          header.classList.toggle(isAscending ? "desc" : "asc");
+
+          const tbody = table.querySelector("tbody");
+          rows.forEach((row) => tbody.appendChild(row));
+        }
+
+        tables.forEach((table) => {
+          const headers = table.querySelectorAll("th");
+          headers.forEach((header, index) => {
+            header.addEventListener("click", () => sortTable(table, index));
+          });
+        });
+
+        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+
+        const plots = document.querySelectorAll(".plot-img");
+        plots.forEach((plot) => {
+          plot.addEventListener("click", function () {
+            this.classList.toggle("enlarged");
+          });
+        });
+
+        const timestampElement = document.createElement("div");
+        timestampElement.classList.add("timestamp");
+        timestampElement.textContent = `Last updated: ${new Date().toLocaleString()}`;
+        document.querySelector(".container").appendChild(timestampElement);
+      });
+    </script>
+  </body>
+</html>

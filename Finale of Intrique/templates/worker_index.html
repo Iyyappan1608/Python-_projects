@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worker Performance Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+      :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --accent-color: #e74c3c;
+        --background-color: #ecf0f1;
+        --text-color: #2c3e50;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: var(--background-color);
+        color: var(--text-color);
+      }
+
+      h1 {
+        text-align: center;
+        color: var(--primary-color);
+        padding: 20px;
+        margin-bottom: 30px;
+        border-bottom: 3px solid var(--secondary-color);
+      }
+
+      h2 {
+        color: var(--secondary-color);
+        margin-top: 30px;
+        padding: 10px;
+        background-color: white;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      h3 {
+        color: var(--primary-color);
+        margin-top: 20px;
+      }
+
+      .table-container {
+        margin: 20px 0;
+        background-color: white;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        background-color: white;
+      }
+
+      th {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 12px;
+        text-align: left;
+      }
+      .search-wrapper {
+        position: sticky;
+        top: 20px;
+        z-index: 1000;
+        margin: 20px auto;
+        width: 90%;
+        max-width: 600px;
+      }
+
+      .search-box {
+        width: 100%;
+        padding: 12px 20px;
+        border: 2px solid var(--secondary-color);
+        border-radius: 5px;
+        font-size: 16px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .search-box:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      [data-searchable] {
+        scroll-margin-top: 100px;
+      }
+
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      tr:hover {
+        background-color: #f5f6fa;
+        transition: background-color 0.3s ease;
+      }
+
+      .low-performer {
+        background-color: #ffebee;
+      }
+
+      .toggle-button {
+        background-color: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 10px 0;
+      }
+
+      .toggle-button:hover {
+        background-color: #2980b9;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+
+        table {
+          font-size: 14px;
+        }
+
+        th,
+        td {
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Worker Performance Dashboard</h1>
+    <div class="search-wrapper">
+      <input
+        type="text"
+        class="search-box"
+        placeholder="Search for tables (e.g., Role, Wage, Workload)..."
+        id="tableSearch"
+      />
+    </div>
+
+    <h2>Assigned Workers for Projects</h2>
+    <div class="table-container">{{ plotly_div | safe }}</div>
+
+    <h2>Role Tables</h2>
+    {% for role, workers in role_tables.items() %}
+    <div class="table-container">
+      <h3>{{ role }}</h3>
+      <button
+        class="toggle-button"
+        onclick="toggleTable('role-{{ loop.index }}')"
+      >
+        Show/Hide Table
+      </button>
+      <table id="role-{{ loop.index }}">
+        <tr>
+          <th>Worker Name</th>
+          <th>Worker ID</th>
+          <th>Predicted Score</th>
+          <th>Experience (Years)</th>
+        </tr>
+        {% for worker in workers %}
+        <tr>
+          <td>{{ worker['Worker Name'] }}</td>
+          <td>{{ worker['WorkerID'] }}</td>
+          <td>{{ worker['Predicted Score'] }}</td>
+          <td>{{ worker['Worker Experience (Years)'] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endfor %}
+
+    <h2>Wage Tables</h2>
+    {% for role, wages in wage_tables.items() %}
+    <div class="table-container">
+      <h3>{{ role }}</h3>
+      <button
+        class="toggle-button"
+        onclick="toggleTable('wage-{{ loop.index }}')"
+      >
+        Show/Hide Table
+      </button>
+      <table id="wage-{{ loop.index }}">
+        <tr>
+          <th>Worker Name</th>
+          <th>Wage (₹/month)</th>
+        </tr>
+        {% for wage in wages %}
+        <tr>
+          <td>{{ wage['Worker Name'] }}</td>
+          <td>{{ wage['Worker Wage (₹/month)'] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endfor %}
+
+    <h2>Workload Tables</h2>
+    {% for role, workloads in workload_tables.items() %}
+    <div class="table-container">
+      <h3>{{ role }}</h3>
+      <button
+        class="toggle-button"
+        onclick="toggleTable('workload-{{ loop.index }}')"
+      >
+        Show/Hide Table
+      </button>
+      <table id="workload-{{ loop.index }}">
+        <tr>
+          <th>Worker Name</th>
+          <th>Workload Capacity (Hours/Week)</th>
+        </tr>
+        {% for workload in workloads %}
+        <tr>
+          <td>{{ workload['Worker Name'] }}</td>
+          <td>{{ workload['Workload Capacity (Hours/Week)'] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endfor %}
+
+    <h2>Low Performers</h2>
+    <div class="table-container">
+      <button class="toggle-button" onclick="toggleTable('low-performers')">
+        Show/Hide Table
+      </button>
+      <table id="low-performers">
+        <tr>
+          <th>Worker Name</th>
+          <th>Worker Role</th>
+          <th>Predicted Score</th>
+          <th>Mentor Name</th>
+        </tr>
+        {% for low_performer in low_performer_table %}
+        <tr class="low-performer">
+          <td>{{ low_performer['Worker Name'] }}</td>
+          <td>{{ low_performer['Worker Role'] }}</td>
+          <td>{{ low_performer['Predicted Score'] }}</td>
+          <td>{{ low_performer['Mentor Name'] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <script>
+      document
+        .getElementById("tableSearch")
+        .addEventListener("input", function (e) {
+          const searchTerm = e.target.value.toLowerCase();
+          const allTables = document.querySelectorAll("h2, h3");
+
+          allTables.forEach((header) => {
+            const tableText = header.textContent.toLowerCase();
+            if (tableText.includes(searchTerm) && searchTerm !== "") {
+              header.scrollIntoView({ behavior: "smooth", block: "start" });
+              return;
+            }
+          });
+        });
+      // Function to toggle table visibility
+      function toggleTable(tableId) {
+        const table = document.getElementById(tableId);
+        table.style.display = table.style.display === "none" ? "table" : "none";
+      }
+
+      // Initialize tables with alternating row colors
+      document.addEventListener("DOMContentLoaded", function () {
+        const tables = document.getElementsByTagName("table");
+        for (let table of tables) {
+          const rows = table.getElementsByTagName("tr");
+          for (let i = 1; i < rows.length; i += 2) {
+            rows[i].style.backgroundColor = "#f8f9fa";
+          }
+        }
+
+        // Add sort functionality to tables
+        const headers = document.getElementsByTagName("th");
+        for (let header of headers) {
+          header.addEventListener("click", function () {
+            const table = this.closest("table");
+            const index = Array.from(this.parentElement.children).indexOf(this);
+            sortTable(table, index);
+          });
+          header.style.cursor = "pointer";
+        }
+      });
+
+      // Function to sort table
+      function sortTable(table, column) {
+        const rows = Array.from(table.rows).slice(1);
+        const direction = table.dataset.sortDir === "asc" ? -1 : 1;
+
+        rows.sort((a, b) => {
+          const aVal = a.cells[column].textContent;
+          const bVal = b.cells[column].textContent;
+
+          if (!isNaN(aVal) && !isNaN(bVal)) {
+            return direction * (Number(aVal) - Number(bVal));
+          }
+          return direction * aVal.localeCompare(bVal);
+        });
+
+        rows.forEach((row) => table.appendChild(row));
+        table.dataset.sortDir = direction === 1 ? "asc" : "desc";
+      }
+    </script>
+  </body>
+</html>

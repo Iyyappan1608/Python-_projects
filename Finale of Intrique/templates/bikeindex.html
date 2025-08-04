@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bike Supplier Selection</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #e6f0ff;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      .container {
+        background-color: white;
+        padding: 40px;
+        margin-top: 80px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+      }
+
+      h1 {
+        color: #004080;
+        margin-bottom: 30px;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #003366;
+      }
+
+      .form-control {
+        border: 1px solid #0056b3;
+      }
+
+      .btn-primary {
+        background-color: #0056b3;
+        border: none;
+      }
+
+      .btn-primary:hover {
+        background-color: #003d80;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="text-center">Bike Supplier Selection</h1>
+      <form method="POST" action="/indexraw3">
+        <div class="mb-3">
+          <label for="bike_model" class="form-label">Enter Bike Model</label>
+          <input
+            type="text"
+            class="form-control"
+            id="bike_model"
+            name="bike_model"
+            placeholder="e.g., Super X200"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">
+          Get Best Suppliers
+        </button>
+      </form>
+    </div>
+  </body>
+</html>

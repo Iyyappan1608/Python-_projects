@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Best Supplier Results</title>
+  </head>
+  <body>
+    <h1>Results for Bike Model: {{ bike_model }}</h1>
+
+    {% if error %}
+    <p>{{ error }}</p>
+    {% else %}
+    <h2>Supplier Analysis:</h2>
+    <ul>
+      {% for item, (best_supplier, analysis) in results.items() %}
+      <li>
+        <strong>{{ item }}:</strong>
+        <p><strong>Best Supplier:</strong> {{ best_supplier }}</p>
+        <p>{{ analysis }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <a href="/indexraw">Go back</a>
+  </body>
+</html>

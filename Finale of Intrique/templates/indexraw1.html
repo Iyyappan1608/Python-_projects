@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supplier Selection</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        background-color: #e3f2fd; /* Light blue background */
+        padding: 50px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .container {
+        background-color: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: auto;
+      }
+      h1 {
+        color: #1565c0; /* Deep blue */
+        margin-bottom: 30px;
+      }
+      label {
+        color: #0d47a1;
+        font-weight: 500;
+      }
+      .btn-primary {
+        background-color: #1976d2;
+        border-color: #1976d2;
+      }
+      .btn-primary:hover {
+        background-color: #0d47a1;
+        border-color: #0d47a1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="text-center">Supplier Selection System</h1>
+      <form action="/resultraw" method="POST">
+        <div class="form-group">
+          <label for="materialName">Enter Material Name:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="materialName"
+            name="material_name"
+            placeholder="e.g., Aluminium Alloys"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          Find Best Supplier
+        </button>
+      </form>
+    </div>
+  </body>
+</html>

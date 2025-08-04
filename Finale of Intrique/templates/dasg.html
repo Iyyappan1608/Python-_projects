@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Dashboard Analysis</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f0f0;
+        overflow-x: hidden;
+      }
+      .top-navbar {
+        background-color: #1a1a2e;
+        padding: 10px 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .nav-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .top-navbar a {
+        color: #ffffff;
+        text-decoration: none;
+        padding: 10px 20px;
+        margin: 0 5px;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.3s ease;
+        border-radius: 5px;
+      }
+      .top-navbar a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: #4a4ae9;
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+      .top-navbar a:hover::before,
+      .top-navbar a.active::before {
+        transform: scaleX(1);
+      }
+      .top-navbar a:hover,
+      .top-navbar a.active {
+        background-color: rgba(74, 74, 233, 0.1);
+        color: #4a4ae9;
+      }
+      .nav-indicator {
+        position: absolute;
+        bottom: 0;
+        height: 3px;
+        background-color: #4a4ae9;
+        transition: all 0.3s ease;
+      }
+      .main-content {
+        margin-top: 60px;
+        padding: 20px;
+        width: 100%;
+        transition: margin-top 0.3s;
+      }
+      .dashboard-container {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-gap: 15px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .iframe-container {
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: all 0.5s ease-in-out;
+        position: relative;
+      }
+      .iframe-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+      .small {
+        grid-column: span 3;
+        height: 250px;
+      }
+      .medium {
+        grid-column: span 4;
+        height: 300px;
+      }
+      .large {
+        grid-column: span 6;
+        height: 400px;
+      }
+      .full-width {
+        grid-column: span 12;
+        height: 400px;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 2.5em;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      .dashboard {
+        display: none;
+      }
+      .dashboard.active {
+        display: block;
+      }
+      #network-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="network-canvas"></canvas>
+    <nav class="top-navbar">
+      <div class="nav-container">
+        <a href="#" data-target="dashboard1" class="active">Dashboard 1</a>
+        <a href="#" data-target="dashboard2">Dashboard 2</a>
+        <a href="#" data-target="dashboard3">Dashboard 3</a>
+        <a href="#" data-target="dashboard4">Dashboard 4</a>
+        <a href="#" data-target="dashboard5">Dashboard 5</a>
+        <div class="nav-indicator"></div>
+      </div>
+    </nav>
+    <div class="main-content">
+      <div id="dashboard1" class="dashboard active">
+        <h1>CUSTOMER ANALYSIS DASHBOARD</h1>
+        <div class="dashboard-container">
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/62547bb9-d6f1-43b1-bc5e-e11916c04221"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/7fc4b7ca-7b5b-44ed-ae36-88731878edcb"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/df288e9e-27bb-4b67-80a5-604acc16e3aa"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/22b6f12a-8a47-4cf9-a544-1a67e3af407c"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/43432686-f391-4fbe-92c1-3d0c4acdabb2"
+            ></iframe>
+          </div>
+          <div class="iframe-container full-width">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/6590aeba-a7d0-46e8-8b0c-84ef0fc0d009"
+            ></iframe>
+          </div>
+          <div class="iframe-container full-width">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/cebb3459-36da-41b1-a005-638c397f91bd"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+      <div id="dashboard2" class="dashboard">
+        <h1>RAW MATERIALS ANALYSIS</h1>
+        <div class="dashboard-container">
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/fe2b563b-d94d-4b03-b7b6-b863bf4234c5"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/802b7e0d-a786-49fc-9f06-ca5445b48827"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/04777116-30ff-43be-846b-e00e21e128de"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/73812adb-9f24-4688-84e9-64642296cc77"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/a9ab3876-d1cc-4d1c-9a1b-d4ffc72e3627"
+            ></iframe>
+          </div>
+          <div class="iframe-container full-width">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/4aacc0f0-7c28-434a-a3a5-03f791859b8a"
+            ></iframe>
+          </div>
+          <div class="iframe-container full-width">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/56b99e2b-aaf8-4205-8afc-504d91693e2b"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+      <div id="dashboard3" class="dashboard">
+        <h1>WORKER ANALYSIS</h1>
+        <div class="dashboard-container">
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/5602a21c-5dd0-4fa1-bc80-694c30d0d46f"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/b5f002aa-9ac3-4500-b44b-b47198b87a49"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/e963c893-55b1-4703-9666-e515905e05df"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/8ba289a0-1f81-40b8-ab7d-9f416fc7deec"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/8632008b-500c-47ce-bc3e-8c564c41c762"
+            ></iframe>
+          </div>
+          <div class="iframe-container full-width">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/92ededf5-d11f-4f0c-b069-4e4ae4c8ad5d"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+      <div id="dashboard4" class="dashboard">
+        <h1>PROJECT ANALYSIS</h1>
+        <div class="dashboard-container">
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/d1ba890e-7b7f-4601-8259-f494682de74e"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/e34ddcc9-128e-4eb4-a759-0734c24bcf68"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/0aa21aa1-096a-4709-9f7d-123124d17de5"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/8752b5bc-bea5-4f51-9d8f-e76a1ebf2fe9"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/891211fc-a968-4e9f-8d05-14729aff224c"
+            ></iframe>
+          </div>
+          <div class="iframe-container full-width">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/2913fa37-4d75-4406-810e-da0104f55ef9"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+      <div id="dashboard5" class="dashboard">
+        <h1>FINANCE ANALYSIS</h1>
+        <div class="dashboard-container">
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/d8390a17-17b8-4880-b00b-a56f19f4719d"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/2edaddc4-0064-4a76-b006-6c814acec532"
+            ></iframe>
+          </div>
+          <div class="iframe-container medium">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/bb31f23f-0593-42b2-aa60-244e30c70256"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/5c043574-3f16-43d0-a00c-99ba96d8eca1"
+            ></iframe>
+          </div>
+          <div class="iframe-container large">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/61d05f49-8431-45a5-a366-9f388c6c0153"
+            ></iframe>
+          </div>
+          <div class="iframe-container full-width">
+            <iframe
+              src="https://app.breadcrumb.ai/embed/widgets/86e2ddb6-10c5-4313-9e11-7ec46de2b269"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function showDashboard(event, dashboardId) {
+        // Hide all dashboards
+        document
+          .querySelectorAll(".dashboard")
+          .forEach((dashboard) => dashboard.classList.remove("active"));
+
+        // Show the selected dashboard
+        document.getElementById(dashboardId).classList.add("active");
+
+        // Update active state in navbar
+        document
+          .querySelectorAll(".top-navbar a")
+          .forEach((link) => link.classList.remove("active"));
+
+        event.target.classList.add("active");
+
+        // Update nav indicator
+        updateNavIndicator(event.target);
+      }
+
+      function updateNavIndicator(elem) {
+        const navIndicator = document.querySelector(".nav-indicator");
+        if (navIndicator) {
+          navIndicator.style.width = elem.offsetWidth + "px";
+          navIndicator.style.left = elem.offsetLeft + "px";
+        }
+      }
+
+      function initNavbar() {
+        const navItems = document.querySelectorAll(".top-navbar a");
+
+        navItems.forEach((item) => {
+          item.addEventListener("click", (e) => {
+            e.preventDefault();
+            showDashboard(e, item.getAttribute("data-target"));
+          });
+
+          item.addEventListener("mouseenter", (e) => {
+            updateNavIndicator(e.target);
+          });
+
+          item.addEventListener("mouseleave", () => {
+            const activeLink = document.querySelector(".top-navbar a.active");
+            if (activeLink) updateNavIndicator(activeLink);
+          });
+        });
+
+        // Set initial position of nav indicator
+        const activeLink = document.querySelector(".top-navbar a.active");
+        if (activeLink) updateNavIndicator(activeLink);
+      }
+
+      // Initialize navbar
+      initNavbar();
+
+      // Network background animation
+      const canvas = document.getElementById("network-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let nodes = [];
+      const nodeCount = 200;
+      const maxDistance = 150;
+
+      class Node {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 2 + 1;
+          this.speedX = (Math.random() - 0.5) * 2;
+          this.speedY = (Math.random() - 0.5) * 2;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+          if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
+          ctx.fill();
+        }
+      }
+
+      function initNodes() {
+        nodes = [];
+        for (let i = 0; i < nodeCount; i++) {
+          nodes.push(new Node());
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          nodes[i].update();
+          nodes[i].draw();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            let dx = nodes[i].x - nodes[j].x;
+            let dy = nodes[i].y - nodes[j].y;
+            let distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < maxDistance) {
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.strokeStyle = `rgba(225, 225, 225, ${
+                1 - distance / maxDistance
+              })`;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      initNodes();
+      animate();
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        initNodes();
+      });
+    </script>
+  </body>
+</html>

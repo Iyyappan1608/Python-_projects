@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Sentiment Analysis</title>
+</head>
+<body>
+    <h1>Product Sentiment Analysis</h1>
+    
+    <!-- Input form for product sentiment analysis -->
+    <form action="/review" method="post">
+        <label for="product_name">Enter the product name:</label>
+        <input type="text" id="product_name" name="product_name" value="{{ product_name }}" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    <!-- Check if sentiment analysis results are available before displaying -->
+    {% if sentiment_df %}
+    <hr>
+    <h2>Sentiment Analysis Results for "{{ product_name }}"</h2>
+
+    <!-- Display sentiment analysis summary -->
+    <h2>Sentiment Summary</h2>
+    <table border="1">
+        <tr>
+            <th>Comment</th>
+            <th>Compound</th>
+            <th>Positive</th>
+            <th>Negative</th>
+            <th>Neutral</th>
+        </tr>
+        {% for row in sentiment_df %}
+        <tr>
+            <td>{{ row.comment }}</td>
+            <td>{{ row.compound }}</td>
+            <td>{{ row.positive }}</td>
+            <td>{{ row.negative }}</td>
+            <td>{{ row.neutral }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Display identified major issues -->
+    <h2>Major Issues Identified</h2>
+    <ul>
+        {% for issue in issues %}
+        <li>{{ issue }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Display advanced recommendations -->
+    <h2>Advanced Recommendations</h2>
+    <p>{{ recommendations }}</p>
+    {% endif %}
+</body>
+</html>

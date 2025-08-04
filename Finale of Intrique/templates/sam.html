@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Financial Data Metrics -->
+    <title>Final1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style1.css') }}">
+    
+</head>
+<body>
+    <div class="theme-toggle-container">
+        <button id="toggleThemeBtn">Toggle Dark/Light Theme</button>
+    </div>
+    
+    <h1>Financial Data Metrics</h1>
+
+    <h2>Average Financial Metrics:</h2>
+    <p>Average COGS: {{ average_cogs | round(2) }}</p>
+    <p>Average Operating Expenses: {{ average_operating_expenses | round(2) }}</p>
+    <p>Average Gross Profit: {{ average_gross_profit | round(2) }}</p>
+    <p>Average Net Profit: {{ average_net_profit | round(2) }}</p>
+
+    <h2>Average Cost Breakdown:</h2>
+    <p>Average Labor Cost (%): {{ avg_labor_cost | round(2) }}%</p>
+    <p>Average Material Cost (%): {{ avg_material_cost | round(2) }}%</p>
+    <p>Average Overhead Cost (%): {{ avg_overhead_cost | round(2) }}%</p>
+
+    <h2>Months with High COGS:</h2>
+    <table id="high-cogs-table">
+        <thead>
+            <tr>
+                <th>Year-Month</th>
+                <th>COGS</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for month in high_cogs_months %}
+            <tr class="fade-in">
+                <td>{{ month['YearMonth'] }}</td>
+                <td>{{ month['COGS (?)'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Months with Low Net Profit:</h2>
+    <table id="low-profit-table">
+        <thead>
+            <tr>
+                <th>Year-Month</th>
+                <th>Net Profit</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for month in low_profit_months %}
+            <tr class="fade-in">
+                <td>{{ month['YearMonth'] }}</td>
+                <td>{{ month['Net Profit'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Cost Breakdown by Month:</h2>
+    <table id="cost-breakdown-table">
+        <thead>
+            <tr>
+                <th>Financial Year</th>
+                <th>Month</th>
+                <th>Labor Cost (%)</th>
+                <th>Material Cost (%)</th>
+                <th>Overhead Cost (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in cost_breakdown %}
+            <tr class="fade-in">
+                <td>{{ row['Financial Year'] }}</td>
+                <td>{{ row['Month'] }}</td>
+                <td>{{ row['Labor Cost %'] | round(2) }}%</td>
+                <td>{{ row['Material Cost %'] | round(2) }}%</td>
+                <td>{{ row['Overhead Cost %'] | round(2) }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Trend Analysis Plot:</h2>
+    <img class="plot-img" src="data:image/png;base64,{{ plot_url }}" alt="Trend Analysis Plot" />
+
+    <h2>Benchmark Comparison:</h2>
+    <table id="benchmark-comparison-table">
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Company Value</th>
+                <th>Industry Benchmark</th>
+                <th>Comparison</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comparison in benchmark_comparison %}
+            <tr class="fade-in">
+                <td>{{ comparison['Metric'] }}</td>
+                <td>{{ comparison['Company Value'] | round(2) }}</td>
+                <td>{{ comparison['Industry Benchmark'] }}</td>
+                <td>{{ comparison['Comparison'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="download-link">
+        <a href="/download">Download Finance Data</a>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+<body>
+    <h1>second here after</h1>
+    <h1>  </h1>
+    <h1 style="color:red">---------------------------------------------------------------------</h1>
+</body>
+<body>
+
+    <div class="containe">
+        <h1 class="text-center">Financial Metrics and Revenue Forecast</h1>
+
+        <!-- Section 1: Financial Metrics -->
+        <section id="financial-metrics">
+            <h2>Financial Metrics Overview</h2>
+            <p><strong>Average COGS:</strong> {{ average_cogs2 }}</p>
+            <p><strong>Average Net Profit:</strong> {{ average_net_profit2 }}</p>
+            <p><strong>Low Profit Months:</strong></p>
+            <ul>
+                {% for month in low_profit_months2 %}
+                    <li>{{ month['Financial Year'] }} - {{ month['Month'] }}: {{ month['Net Profit (?)'] }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="plot">
+                <h4>Financial Data Visualization</h4>
+                <img src="data:image/png;base64,{{ plot_url2 }}" class="img-fluid" alt="Financial Metrics Plot">
+            </div>
+        </section>
+
+        <hr>
+<section>
+        <h1>Revenue Forecasting</h1>
+
+    <h2>Forecasted Revenue for the Next 12 Months</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Forecasted Revenue</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for date, data in forecast_data.items() %}
+            <tr>
+                <td>{{ date }}</td>
+                <td>{{ data['Formatted Forecast'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Revenue Forecast Plot</h2>
+    <img src="data:image/png;base64,{{ plot_url10 }}" alt="Revenue Forecast Plot">
+
+</section>
+
+        <hr>
+
+        <!-- Download Section -->
+        <div class="text-center">
+            <a href="/download" class="btn btn-primary">Download Financial Metrics (Pickle File)</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+<body>
+    <h1 style="color: red;">---------------------------------------------------------------------</h1>
+    <h1>this for 3rd model</h1>
+    
+</body>
+<body style="body {
+    background-color: #f8f9fa;
+}
+h1, h2 {
+    color: #343a40;
+}
+.container {
+    margin-top: 30px;
+}
+.img-container {
+    text-align: center;
+}
+.img-container img {
+    border: 2px solid #343a40;
+    margin-top: 20px;
+    max-width: 90%;
+    height: auto;
+}">
+    <div class="container">
+        <h1 class="mt-4">Profit Margin Analysis</h1>
+
+        <h2 class="mt-4">Summary Statistics</h2>
+        <div class="table-responsive">
+            {{ summary_stats|safe }}
+        </div>
+
+        <h2 class="mt-4">Profit Margin vs. Costs</h2>
+        <div class="img-container">
+            <img src="data:image/png;base64,{{ profit_margin_vs_costs_img }}" alt="Profit Margin vs Costs">
+        </div>
+
+        <h2 class="mt-4">K-Means Clustering</h2>
+        <div class="img-container">
+            <img src="data:image/png;base64,{{ kmeans_clusters_img }}" alt="K-Means Clustering">
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+<body><h1 style="color: red;">this is for the final3.py
+    ---------------------------------------------------------------------
+</h1></body>
+<body>
+    <h1>Revenue Forecasting</h1>
+    <img src="data:image/png;base64,{{ plot_url1 }}" alt="Forecast Plot">
+    <p><strong>Graph Explanation:</strong></p>
+    <ul>
+        <li><strong>Historical Revenue</strong>: The blue line represents the historical total revenue over time.</li>
+        <li><strong>Forecasted Revenue</strong>: The red dashed line indicates the forecasted revenue for the next 12 months based on the Exponential Smoothing model.</li>
+        <li><strong>Trends</strong>: The model captures any upward or downward trends in the historical data.</li>
+        <li><strong>Seasonality</strong>: The model adjusts the forecast based on expected seasonal fluctuations in revenue.</li>
+        <li><strong>Usefulness</strong>: This forecast can assist in inventory management by predicting future sales.</li>
+    </ul>
+</body>
+<h1 style="color: red;">---------------------------------------------------------------------</h1>
+<h1>this for 3rd model</h1>
+<body>
+    <div class="container">
+        <h1 class="mt-4">Sensitivity Analysis Results</h1>
+        <div class="table-responsive">
+            {{ table_html|safe }}  <!-- Render the Pandas DataFrame as an HTML table -->
+        </div>
+    </div>
+</body>
+<h1 style="color: red;">---------------------------------------------------------------------</h1>
+<h1>this for final model</h1>
+</html>

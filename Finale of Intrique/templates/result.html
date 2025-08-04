@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Supplier Selection Result</title>
+</head>
+<body>
+    <header class="header">
+        <h1 class="title">Supplier Selection for {{ material_name }}</h1>
+    </header>
+
+    <main>
+        <!-- <nav class="navbar">
+            <ul class="nav-links">
+              <li><a href="index.html" class="nav-button">Home</a></li>
+              <li><a href="index.html" class="nav-button active">About</a></li>
+              <li>
+                <a href="index.html" id="" class="nav-button active">Analysis</a>
+              </li>
+            </ul>
+          </nav> -->
+        <div class="horizontal-layout">
+            
+            <!-- Best Supplier Based on Cost Analysis -->
+            <div class="container fade-in">
+                <h2>Best Supplier Based on Cost Analysis</h2>
+                <div class="result-card">
+                    <p>Best Supplier: <strong>{{ result1.supplier_name }}</strong></p>
+                    <p>Supplier Cost: <strong>{{ result1.supplier_cost }}</strong></p>
+                    <p>Cost Benefit Analysis: <strong>{{ result1.cost_benefit_analysis }}</strong></p>
+                    <p>Conclusion: <strong>{{ conclusion1 }}</strong></p>
+                </div>
+            </div>
+            
+            <!-- Best Supplier Based on Quality Analysis -->
+            <div class="container fade-in">
+                <h2>Best Supplier Based on Quality Analysis</h2>
+                <div class="result-card">
+                    <p>Best Supplier: <strong>{{ result2.supplier_name }}</strong></p>
+                    <p>Supplier Cost: <strong>{{ result2.supplier_cost }}</strong></p>
+                    <p>Reliability: <strong>{{ result2.reliability }}</strong></p>
+                    <p>Risk Assessment: <strong>{{ result2.risk_assessment }}</strong></p>
+                    <p>Conclusion: <strong>{{ conclusion2 }}</strong></p>
+                </div>
+            </div>
+
+            <!-- Logistic Supplier Result -->
+            <div class="container fade-in">
+                <h2>Logistics & Operational Supplier Analysis</h2>
+                <div class="result-card">
+                    <p>Best Supplier: <strong>{{ result3.supplier_name }}</strong></p>
+                    <p>Location: <strong>{{ result3.location }}</strong></p>
+                    <p>Material Substitutes: <strong>{{ result3.material_substitutes }}</strong></p>
+                    <p>Negotiation Outcome: <strong>{{ result3.negotiation_outcome }}</strong></p>
+                    <p>Cost Benefit Analysis: <strong>{{ result3.cost_benefit_analysis }}</strong></p>
+                    <p>ROI: <strong>{{ result3.roi }}</strong></p>
+                    <p>Production Schedule: <strong>{{ result3.production_schedule }}</strong></p>
+                    <p>Conclusion: <strong>{{ conclusion3 }}</strong></p>
+                </div>
+            </div>
+
+            <!-- Best Supplier Based on Performance Analysis -->
+            <div class="container fade-in">
+                <h2>Best Supplier Based on Performance Analysis</h2>
+                <div class="result-card">
+                    <p>Best Supplier: <strong>{{ result4.supplier_name }}</strong></p>
+                    <p>Cost Benefit Analysis: <strong>{{ result4.cost_benefit_analysis }}</strong></p>
+                    <p>ROI: <strong>{{ result4.roi }}</strong></p>
+                    <p>Production Schedule: <strong>{{ result4.production_schedule }}</strong></p>
+                    <p>Conclusion: <strong>{{ conclusion4 }}</strong></p>
+                </div>
+            </div>
+            <div class="container fade-in">
+                <h2>distribute estimation</h2>
+                <div class="result-card">
+                    <p>Conclusion: <strong>{{ output_paragraph }}</strong></p>
+        </div>
+        <a href="/" class="btn btn-secondary mt-4">Go Back</a>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Supplier Analysis Dashboard</p>
+    </footer>
+</body>
+</html>

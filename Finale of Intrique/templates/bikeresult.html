@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supplier Selection Results</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f8f9fa;
+        color: #343a40;
+      }
+      .container {
+        background-color: #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 50px;
+      }
+      h1,
+      h3 {
+        color: #007bff;
+      }
+      .accordion-button {
+        background-color: #007bff;
+        color: #ffffff;
+      }
+      .accordion-button:not(.collapsed) {
+        background-color: #0056b3;
+      }
+      .accordion-body {
+        background-color: #f1f1f1;
+        border-radius: 8px;
+        padding: 15px;
+      }
+      .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+      }
+      .btn-secondary:hover {
+        background-color: #5a6268;
+      }
+      .supplier-info ul {
+        list-style-type: disc;
+        padding-left: 20px;
+      }
+      .supplier-info ul li {
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="text-center">Supplier Selection Results</h1>
+      <h3 class="text-center">Bike Model: {{ bike_model }}</h3>
+      {% if best_suppliers %}
+      <div class="accordion mt-4" id="supplierResults">
+        {% for material, data in best_suppliers.items() %}
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="heading{{ loop.index }}">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapse{{ loop.index }}"
+              aria-expanded="false"
+              aria-controls="collapse{{ loop.index }}"
+            >
+              {{ material }}
+            </button>
+          </h2>
+          <div
+            id="collapse{{ loop.index }}"
+            class="accordion-collapse collapse"
+            aria-labelledby="heading{{ loop.index }}"
+            data-bs-parent="#supplierResults"
+          >
+            <div class="accordion-body supplier-info">
+              {% if data[0] %}
+              <ul>
+                <li><strong>Best Supplier:</strong> {{ data[0] }}</li>
+                <li>{{ data[1] }}</li>
+              </ul>
+              {% else %}
+              <ul>
+                <li>{{ data[1] }}</li>
+              </ul>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-center text-danger mt-4">
+        No data found for the entered bike model.
+      </p>
+      {% endif %}
+      <div class="text-center mt-4">
+        <a href="/" class="btn btn-secondary">Search Again</a>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

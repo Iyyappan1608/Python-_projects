@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../static/assets/css/style1.css" />
+    <title>Cost Analysis</title>
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="title">Cost Analysis Dashboard</h1>
+    </header>
+    <main>
+      <div class="container">
+        <h2 class="fade-in">Select Material for Analysis</h2>
+        <form action="/predictraw" method="POST" class="form fade-in">
+          <label for="material_name">Choose Material:</label>
+          <select name="material_name" id="material_name" required>
+            <option value="">Select a material</option>
+            {% for material in materials %}
+            <option value="{{ material }}">{{ material }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="button">Analyze</button>
+        </form>
+          <h2 class="fade-in">overall Suppliers</h2>
+
+        
+          <a href="/indexraw2"class="button1" >overall</a>
+        <br />
+          <h2 class="fade-in">overall Supply for bike model</h2>
+
+          <a href="/indexraw3"  class="button1">bike model</a>
+        </button>
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+      </div>
+    </main>
+
+    <script src="../static/assets/js/script.js"></script>
+  </body>
+</html>

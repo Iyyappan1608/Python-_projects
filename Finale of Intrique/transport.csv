@@ -1,0 +1,61 @@
+Vehicle Name,Type,Load Capacity (kg),Fuel Efficiency (km/L),Maintenance Interval (km),Max Daily Operating Hours,Vehicle Category
+Ford Transit Connect,Van,900,13.5,"15,000",10,Light
+Mercedes-Benz Sprinter,Van,"1,700",11.5,"20,000",12,Light
+Renault Master,Van,"3,500",10,"25,000",14,Light
+Isuzu NPR,Truck,"5,000",7.5,"30,000",14,Medium
+Freightliner M2 106,Truck,"10,000",5.5,"40,000",16,Medium
+Volvo FH,Truck,"20,000",3.5,"50,000",18,Heavy
+Kenworth T680,Truck,"30,000",3,"60,000",20,Heavy
+Thermo King T-1200R,Refrigerated Truck,"8,000",4.5,"35,000",16,Medium
+Mack Anthem,Flatbed Truck,"15,000",4.5,"45,000",18,Heavy
+Peterbilt 389,Tanker Truck,"25,000",3,"55,000",18,Heavy
+Chevrolet Express,Van,"1,200",11,"18,000",11,Light
+Nissan NV200,Van,700,14,"14,000",10,Light
+RAM ProMaster,Van,"2,000",10.5,"22,000",13,Light
+Mitsubishi Fuso Canter,Truck,"3,500",8,"28,000",14,Light
+Hino 268A,Truck,"11,000",5,"42,000",16,Medium
+Scania R450,Truck,"22,000",3.2,"52,000",18,Heavy
+DAF XF,Truck,"28,000",3.1,"58,000",20,Heavy
+Iveco Daily,Van,"1,500",12,"19,000",12,Light
+MAN TGX,Truck,"26,000",3.3,"54,000",19,Heavy
+Fiat Ducato,Van,"1,600",11.8,"21,000",13,Light
+Ford F-650,Truck,"8,500",6,"38,000",15,Medium
+International LT Series,Truck,"23,000",3.4,"53,000",18,Heavy
+Volkswagen Crafter,Van,"1,800",11.2,"23,000",13,Light
+Isuzu FTR,Truck,"12,000",4.8,"44,000",17,Heavy
+Great Dane Everest Reefer,Refrigerated Trailer,"20,000",N/A,"50,000",N/A,Heavy
+Utility 3000R,Refrigerated Trailer,"22,000",N/A,"52,000",N/A,Heavy
+Wabash DuraPlate,Dry Van Trailer,"25,000",N/A,"55,000",N/A,Heavy
+Fontaine Infinity,Flatbed Trailer,"24,000",N/A,"54,000",N/A,Heavy
+MAC LTT,Tanker Trailer,"26,000",N/A,"56,000",N/A,Heavy
+Hyundai H350,Van,"1,400",12.5,"20,000",12,Light
+Toyota Hiace,Van,"1,000",13,"16,000",11,Light
+Peugeot Boxer,Van,"1,900",11,"22,000",13,Light
+Citroen Jumper,Van,"1,850",11.2,"21,000",13,Light
+Opel Movano,Van,"2,100",10.8,"23,000",13,Light
+Ford F-750,Truck,"14,000",4.5,"46,000",17,Heavy
+Kenworth T880,Truck,"29,000",2.9,"59,000",20,Heavy
+Volvo VNL,Truck,"27,000",3.2,"57,000",19,Heavy
+Freightliner Cascadia,Truck,"28,500",3,"58,000",20,Heavy
+Peterbilt 579,Truck,"26,500",3.1,"56,000",19,Heavy
+Mack Pinnacle,Truck,"25,000",3.3,"55,000",18,Heavy
+Western Star 5700XE,Truck,"27,500",3,"57,000",19,Heavy
+Isuzu Reach,Van,"2,300",10,"24,000",13,Light
+Hino 338,Truck,"12,500",4.6,"45,000",17,Heavy
+UD Trucks Quon,Truck,"18,000",3.8,"50,000",18,Heavy
+Mitsubishi Fuso Fighter,Truck,"9,000",5.2,"40,000",16,Medium
+Foton Aumark,Truck,"6,000",7,"32,000",15,Medium
+Dongfeng KL,Truck,"16,000",4,"48,000",17,Heavy
+JAC N-Series,Truck,"4,500",8,"28,000",14,Medium
+Tata Ultra,Truck,"7,500",6.5,"35,000",15,Medium
+Mahindra Furio,Truck,"11,000",5,"42,000",16,Medium
+Eicher Pro 2000 Series,Truck,"5,500",7.2,"30,000",14,Medium
+Ashok Leyland Boss,Truck,"13,000",4.5,"45,000",17,Heavy
+BharatBenz MDT,Truck,"9,500",5.5,"40,000",16,Medium
+FUSO FJ,Truck,"17,000",3.9,"49,000",18,Heavy
+Isuzu Giga,Truck,"20,000",3.5,"52,000",18,Heavy
+Hino 700 Series,Truck,"24,000",3.2,"54,000",19,Heavy
+Hyundai Xcient,Truck,"22,000",3.4,"53,000",18,Heavy
+Tata Prima,Truck,"23,000",3.3,"53,000",18,Heavy
+Ashok Leyland U-Truck,Truck,"25,500",3.2,"54,000",19,Heavy
+BharatBenz HDT,Truck,"26,000",3.1,"55,000",19,Heavy
